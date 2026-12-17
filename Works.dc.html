@@ -91,6 +91,9 @@
   </header>
 
   <main style="position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:64px 40px 140px;">
+    <p style="margin:64px 0 0;">
+      <a class="i18n" data-zh="前往新版（Cloudflare）" data-en="Open the new site (Cloudflare)" data-cloudflare-notice href="https://portfolio.echoofwren.workers.dev/Works.dc.html" style="display:inline-block; padding:11px 16px; color:#bcd8ff; background:#0c1832; border:1px solid rgba(130,180,255,.36); border-radius:6px; font-size:14px; line-height:1.5; text-decoration:underline; text-underline-offset:.18em;">前往新版（Cloudflare）</a>
+    </p>
 
     <!-- ============ ABOUT ============ -->
     <section data-cat="about" data-screen-label="About" style="padding:74px 0 0;">
@@ -1073,6 +1076,10 @@ class Component extends DCLogic {
         else a.removeAttribute('aria-current');
       });
       if (valid.indexOf(key) === -1) key = 'about';
+      const cloudflareLink = root.querySelector('[data-cloudflare-notice]');
+      const cloudflareUrl = new URL(cloudflareLink.href);
+      cloudflareUrl.hash = valid.includes(parts[0]) ? key : '';
+      if (key === 'writing' && parts[1] === writingKey) cloudflareUrl.hash = key + '/' + writingKey;
       cats.forEach((c) => {
         const on = c.getAttribute('data-cat') === key;
         c.style.display = on ? '' : 'none';
@@ -1088,6 +1095,7 @@ class Component extends DCLogic {
         const aliases = {research:'talks',teaching:'adult',camp:'primary'};
         const requested = aliases[parts[1]] || parts[1];
         const group = ['talks','cards','adult','junior','primary'].includes(requested) ? requested : 'all';
+        if (group !== 'all') cloudflareUrl.hash = key + '/' + group;
         root.querySelectorAll('[data-web-group]').forEach((g) => { g.hidden = group !== 'all' && g.dataset.webGroup !== group; });
         root.querySelectorAll('[data-web-filter]').forEach((a) => {
           if (a.dataset.webFilter === group) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
@@ -1096,6 +1104,7 @@ class Component extends DCLogic {
         requestAnimationFrame(() => webFrames.forEach(scaleFrame));
       }
       if (key === 'music') loadMusic(); else unloadMusic();
+      cloudflareLink.href = cloudflareUrl.href;
       try { window.scrollTo(0, 0); } catch (e) {}
     };
     route();

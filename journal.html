@@ -63,6 +63,9 @@
   </header>
 
   <main class="jn-pad" style="position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:104px 34px 120px;">
+    <p style="margin:0 0 24px;">
+      <a class="i18n" data-zh="前往新版（Cloudflare）" data-en="Open the new site (Cloudflare)" data-cloudflare-notice href="https://portfolio.echoofwren.workers.dev/journal.html" style="display:inline-block; padding:11px 16px; color:#bcd8ff; background:#0c1832; border:1px solid rgba(130,180,255,.36); border-radius:6px; font-size:14px; line-height:1.5; text-decoration:underline; text-underline-offset:.18em;">前往新版（Cloudflare）</a>
+    </p>
 
     <section data-view="list" class="jn-hero" style="animation:jn-rise .7s cubic-bezier(.2,.7,.2,1) both;">
       <div class="i18n" data-zh="文章專區 · 完整敘事的存放處" data-en="Journal · where the long form is kept whole" style="font-size:11.5px; letter-spacing:.22em; color:#6fb0f0;">文章專區 · 完整敘事的存放處</div>
@@ -190,6 +193,10 @@ class Component extends DCLogic {
     const listView = this.root.querySelector('[data-view="list"]');
     const artView = this.root.querySelector('[data-view="article"]');
     const art = m && (this.data.articles || []).find(a => a.id === decodeURIComponent(m[1]) && a.status === 'published');
+    const cloudflareLink = this.root.querySelector('[data-cloudflare-notice]');
+    const cloudflareUrl = new URL(cloudflareLink.href);
+    cloudflareUrl.hash = art ? 'a/' + encodeURIComponent(art.id) : '';
+    cloudflareLink.href = cloudflareUrl.href;
     if (art) {
       listView.style.display = 'none';
       artView.style.display = 'block';
